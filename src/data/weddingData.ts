@@ -148,7 +148,7 @@ export const VENUES: VenueDetail[] = [
 
 export const ENTOURAGE_SECTIONS: Record<string, string[]> = {
   "Parents of the Groom": [
-    "Ivy V. Aven (Proxy for Father)",
+    "Ivy V. Avena (Proxy for Father)",
     "Ira G. Valenzuela (Proxy for Mother)"
   ],
   "Parents of the Bride": [
