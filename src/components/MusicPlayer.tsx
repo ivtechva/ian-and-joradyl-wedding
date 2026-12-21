@@ -11,7 +11,9 @@ import {
   Upload,
   Check,
   X,
-  Disc3
+  Disc3,
+  ChevronUp,
+  ChevronDown
 } from 'lucide-react';
 import {
   weddingAudio,
@@ -29,6 +31,7 @@ export default function MusicPlayer({ autoPlayTrigger }: MusicPlayerProps) {
   const [customUrl, setCustomUrl] = useState('');
   const [customTitle, setCustomTitle] = useState('');
   const [modalOpen, setModalOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const [activeTab, setActiveTab] = useState<'presets' | 'how-to' | 'custom'>('presets');
   const [showTapPrompt, setShowTapPrompt] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -138,14 +141,117 @@ export default function MusicPlayer({ autoPlayTrigger }: MusicPlayerProps) {
         </div>
       )}
 
-      {/* Floating Gold Vinyl Player Pill */}
-      <div className="fixed bottom-4 right-4 z-40 select-none">
-        <div className="flex items-center gap-2 bg-[#14261c]/95 hover:bg-[#14261c] text-white p-1.5 pl-2 pr-2.5 rounded-full shadow-[var(--shadow-elevated)] backdrop-blur-md border border-amber-400/40 transition-all duration-300">
+      {/* Compact Floating Gold Vinyl Player (never overlaps mobile UI) */}
+      <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2 select-none">
+        {expanded && (
+          <div className="w-64 max-w-[calc(100vw-2rem)] bg-[#14261c]/95 text-white p-3 rounded-2xl shadow-[var(--shadow-elevated)] backdrop-blur-md border border-amber-400/40 animate-fade-in-up">
+            <div className="flex items-start justify-between gap-2 mb-2.5">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-xs font-serif tracking-wide text-amber-200 font-semibold truncate">
+                    {currentTrack.title}
+                  </span>
+                  {isPlaying && (
+                    <div className="flex items-end gap-[2px] h-3 w-3 shrink-0">
+                      <span className="w-[2px] bg-amber-300 rounded-full animate-sound-1" />
+                      <span className="w-[2px] bg-amber-300 rounded-full animate-sound-2" />
+                      <span className="w-[2px] bg-amber-300 rounded-full animate-sound-3" />
+                    </div>
+                  )}
+                </div>
+                <div className="flex items-center gap-1.5 text-[10px] text-white/70 truncate mt-0.5">
+                  <span className="truncate">{currentTrack.artist}</span>
+                  <span
+                    className="text-amber-300 font-mono text-[9px] bg-amber-400/20 px-1 py-0.5 rounded flex items-center gap-0.5 shrink-0"
+                    title="Continuous 2-song wedding loop"
+                  >
+                    <Repeat className="w-2.5 h-2.5 text-amber-300" />
+                    {state.trackIndex ? `${state.trackIndex}/2` : 'Loop'}
+                  </span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setExpanded(false)}
+                aria-label="Hide music controls"
+                className="p-1.5 rounded-full text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer touch-manipulation shrink-0"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between gap-1.5 pt-2 border-t border-white/15">
+              <button
+                type="button"
+                onClick={handleTogglePlay}
+                aria-label={isPlaying ? 'Pause wedding music' : 'Play wedding music'}
+                className="flex items-center justify-center w-9 h-9 rounded-full bg-amber-500/25 hover:bg-amber-500/40 text-amber-200 border border-amber-400/40 transition-colors cursor-pointer touch-manipulation"
+              >
+                {isPlaying ? (
+                  <Pause className="w-4 h-4 fill-amber-200" />
+                ) : (
+                  <Play className="w-4 h-4 fill-amber-200 ml-0.5" />
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleToggleMute}
+                aria-label={isMuted ? 'Unmute audio' : 'Mute audio'}
+                title={isMuted ? 'Unmute' : 'Mute'}
+                className="flex items-center justify-center w-9 h-9 rounded-full text-white/85 hover:text-white hover:bg-white/10 transition-colors cursor-pointer touch-manipulation"
+              >
+                {isMuted || volume === 0 ? (
+                  <VolumeX className="w-4 h-4 text-red-300" />
+                ) : (
+                  <Volume2 className="w-4 h-4 text-amber-200" />
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Skip to next song early"
+                title="Skip to next song"
+                className="flex items-center justify-center w-9 h-9 rounded-full text-white/85 hover:text-amber-200 hover:bg-white/10 transition-colors cursor-pointer touch-manipulation"
+              >
+                <SkipForward className="w-4 h-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setExpanded(false);
+                  setModalOpen(true);
+                }}
+                aria-label="Music settings and track list"
+                title="Music Settings"
+                className="flex items-center gap-1 px-2.5 h-9 rounded-full text-[11px] font-sans font-medium bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 border border-amber-400/35 transition-all cursor-pointer touch-manipulation"
+              >
+                <Music className="w-3.5 h-3.5" />
+                <span>Tracks</span>
+              </button>
+            </div>
+          </div>
+        )}
+
+        <div className="flex items-center gap-1.5 bg-[#14261c]/90 hover:bg-[#14261c] p-1 rounded-full shadow-[var(--shadow-elevated)] backdrop-blur-md border border-amber-400/40">
           <button
+            type="button"
+            onClick={() => setExpanded((prev) => !prev)}
+            aria-label={expanded ? 'Collapse music player' : 'Expand music player'}
+            title={expanded ? 'Hide controls' : 'More controls'}
+            className="flex items-center justify-center w-8 h-8 rounded-full text-amber-200/90 hover:text-amber-100 hover:bg-white/10 transition-colors cursor-pointer touch-manipulation"
+          >
+            {expanded ? <ChevronDown className="w-4 h-4" /> : <ChevronUp className="w-4 h-4" />}
+          </button>
+
+          <button
+            type="button"
             onClick={handleTogglePlay}
-            aria-label={isPlaying ? 'Pause wedding music' : 'Force play wedding music'}
+            aria-label={isPlaying ? 'Pause wedding music' : 'Play wedding music'}
             title={isPlaying ? 'Pause music' : 'Play music'}
-            className="relative flex items-center justify-center w-11 h-11 rounded-full bg-gradient-to-tr from-amber-700 via-amber-500 to-amber-200 p-0.5 shadow-md group cursor-pointer"
+            className="relative flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-tr from-amber-700 via-amber-500 to-amber-200 p-0.5 shadow-md group cursor-pointer touch-manipulation"
           >
             <div
               className={`w-full h-full rounded-full bg-[#1e293b] flex items-center justify-center border border-amber-300/40 relative overflow-hidden ${
@@ -153,98 +259,34 @@ export default function MusicPlayer({ autoPlayTrigger }: MusicPlayerProps) {
               }`}
             >
               <div className="absolute inset-1 rounded-full border border-white/10" />
-              <div className="absolute inset-2.5 rounded-full border border-white/10" />
-              <div className="w-3.5 h-3.5 rounded-full bg-amber-400 flex items-center justify-center shadow-inner">
+              <div className="absolute inset-2 rounded-full border border-white/10" />
+              <div className="w-3 h-3 rounded-full bg-amber-400 flex items-center justify-center shadow-inner">
                 <div className="w-1 h-1 rounded-full bg-black/80" />
               </div>
             </div>
 
             <div
-              className={`absolute inset-0 rounded-full bg-black/40 flex items-center justify-center transition-opacity ${
+              className={`absolute inset-0 rounded-full bg-black/35 flex items-center justify-center transition-opacity ${
                 isPlaying ? 'opacity-0 group-hover:opacity-100' : 'opacity-100'
               }`}
             >
               {isPlaying ? (
-                <Pause className="w-4 h-4 text-white fill-white" />
+                <Pause className="w-3.5 h-3.5 text-white fill-white" />
               ) : (
-                <Play className="w-4 h-4 text-white fill-white ml-0.5" />
+                <Play className="w-3.5 h-3.5 text-white fill-white ml-0.5" />
               )}
             </div>
 
             {isPlaying && (
               <>
-                <span className="absolute -top-1 left-2 text-amber-200 text-xs font-bold pointer-events-none animate-music-note-1">
+                <span className="absolute -top-1.5 left-1.5 text-amber-200 text-[10px] font-bold pointer-events-none animate-music-note-1">
                   ♪
                 </span>
-                <span className="absolute -top-2 right-1 text-amber-300 text-xs font-bold pointer-events-none animate-music-note-2">
+                <span className="absolute -top-2 right-0.5 text-amber-300 text-[10px] font-bold pointer-events-none animate-music-note-2">
                   ♫
                 </span>
               </>
             )}
-          </button>
-
-          <div
-            onClick={handleTogglePlay}
-            className="cursor-pointer max-w-[130px] sm:max-w-[180px] truncate flex flex-col justify-center"
-          >
-            <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-serif tracking-wide text-amber-200 font-semibold truncate leading-tight">
-                {currentTrack.title}
-              </span>
-              {isPlaying ? (
-                <div className="flex items-end gap-[2px] h-3 w-3 shrink-0">
-                  <span className="w-[2px] bg-amber-300 rounded-full animate-sound-1" />
-                  <span className="w-[2px] bg-amber-300 rounded-full animate-sound-2" />
-                  <span className="w-[2px] bg-amber-300 rounded-full animate-sound-3" />
-                </div>
-              ) : (
-                <span className="text-[9px] text-amber-300 font-bold bg-amber-500/20 px-1 py-0.5 rounded leading-none">
-                  ▶ Tap Play
-                </span>
-              )}
-            </div>
-            <div className="flex items-center gap-1.5 text-[9px] text-white/70 truncate leading-tight">
-              <span className="truncate">{currentTrack.artist}</span>
-              <span
-                className="text-amber-300 font-mono text-[8px] bg-amber-400/20 px-1 py-0.5 rounded flex items-center gap-0.5 shrink-0"
-                title="Continuous 2-song wedding loop"
-              >
-                <Repeat className="w-2.5 h-2.5 text-amber-300" />
-                {state.trackIndex ? `${state.trackIndex}/2` : 'Loop'}
-              </span>
-            </div>
-          </div>
-
-          <button
-            onClick={handleToggleMute}
-            aria-label={isMuted ? 'Unmute audio' : 'Mute audio'}
-            title={isMuted ? 'Unmute' : 'Mute'}
-            className="p-1 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-          >
-            {isMuted || volume === 0 ? (
-              <VolumeX className="w-4 h-4 text-red-300" />
-            ) : (
-              <Volume2 className="w-4 h-4 text-amber-200" />
-            )}
-          </button>
-
-          <button
-            onClick={handleNext}
-            aria-label="Skip to next song early"
-            title="Skip to next song"
-            className="p-1 rounded-full text-white/80 hover:text-amber-200 hover:bg-white/10 transition-colors cursor-pointer"
-          >
-            <SkipForward className="w-3.5 h-3.5" />
-          </button>
-
-          <button
-            onClick={() => setModalOpen(true)}
-            aria-label="Music settings and track list"
-            title="Music Settings"
-            className="flex items-center gap-1 pl-1.5 pr-2 py-1 rounded-full text-[10px] font-sans font-medium bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/30 transition-all cursor-pointer"
-          >
-            <Music className="w-3 h-3" />
-            <span className="hidden sm:inline">Tracks</span>
           </button>
         </div>
       </div>
