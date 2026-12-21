@@ -84,13 +84,13 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     align: "right"
   },
   {
-    time: "3:00 PM",
+    time: "5:00 PM",
     title: "Reception Begins",
     description: "Join us at Flor's Garden",
     align: "left"
   },
   {
-    time: "5:00 PM",
+    time: "7:00 PM",
     title: "Dinner & Celebration",
     description: "Feast, dance, and celebrate with us",
     align: "right"
@@ -161,7 +161,7 @@ export const ENTOURAGE_SECTIONS: Record<string, string[]> = {
     "Mr. Jimbo C. Gervacio",
     "Mr. Rommel L. Cruz & Mrs. Norena P. Cruz",
     "Ms. Flordeliza M. Misa",
-    "Mr. Antonio Reyes",
+    "Mr. Antonio Y. Reyes",
     "Ms. Mia Sheilla M. Enriquez",
     "Mrs. Jonna Dean Aliño-Cubelo",
     "Mr. Ramil J. Raqueño",
@@ -178,7 +178,7 @@ export const ENTOURAGE_SECTIONS: Record<string, string[]> = {
     "Mrs. Norena P. Cruz"
   ],
   "Veil Sponsors": [
-    "Mr. Antonio Reyes",
+    "Mr. Antonio Y. Reyes",
     "Ms. Carmen M. Valenzuela"
   ],
   "Groomsmen": [
