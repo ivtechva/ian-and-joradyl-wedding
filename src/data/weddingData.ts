@@ -148,21 +148,21 @@ export const VENUES: VenueDetail[] = [
 
 export const ENTOURAGE_SECTIONS: Record<string, string[]> = {
   "Parents of the Groom": [
-    "Ivy V. Avena (Proxy for Father)",
-    "Ira G. Valenzuela (Proxy for Mother)"
+    "Mrs. Ivy V. Avena (Proxy for Father)",
+    "Ms. Ira G. Valenzuela (Proxy for Mother)"
   ],
   "Parents of the Bride": [
-    "Herbert R. Candia",
-    "Evangeline L. Candia"
+    "Mr. Herbert R. Candia",
+    "Mrs. Evangeline L. Candia"
   ],
   "Principal Sponsors": [
     "Ms. Carmen M. Valenzuela",
     "Mr. Roque L. Maravillas & Mrs. Maria Alma A. Maravillas",
     "Mr. Jimbo C. Gervacio",
     "Mr. Rommel L. Cruz & Mrs. Norena P. Cruz",
-    "Ms. Flordeliza M. Misa",
+    "Mrs. Flordeliza M. Misa",
     "Mr. Antonio Y. Reyes",
-    "Ms. Mia Sheilla M. Enriquez",
+    "Mrs. Mia Sheilla M. Enriquez",
     "Mrs. Jonna Dean Aliño-Cubelo",
     "Mr. Ramil J. Raqueño",
     "Ms. Alicia B. Salvador",
@@ -182,20 +182,20 @@ export const ENTOURAGE_SECTIONS: Record<string, string[]> = {
     "Ms. Carmen M. Valenzuela"
   ],
   "Groomsmen": [
-    "Best Man: Rajae Dwight M. Del Rosario",
-    "Ernest John G. Ilustre",
-    "Cendrik T. Roque",
-    "Allen G. Santos",
-    "Aries A. Flores",
-    "Erwin F. Cavite"
+    "Best Man: Mr. Rajae Dwight M. Del Rosario",
+    "Mr. Ernest John G. Ilustre",
+    "Mr. Cedrik T. Roque",
+    "Mr. Allen G. Santos",
+    "Mr. Aries A. Flores",
+    "Mr. Erwin F. Cavite"
   ],
   "Bridesmaids": [
-    "Maid of Honor: Francezka Evar A. Maravillas",
-    "Fabrienne L. Candia",
-    "Aren Mae L. Candia",
-    "April Doroquest",
-    "Sheena Mae T. Gracilla",
-    "Trisha Ann A. Sacdalan"
+    "Maid of Honor: Ms. Francezka Evar A. Maravillas",
+    "Ms. Fabrienne L. Candia",
+    "Ms. Aren Mae L. Candia",
+    "Ms. April B. Doroquez",
+    "Ms. Sheena Mae T. Gracilla",
+    "Ms. Trisha Ann A. Sacdalan"
   ],
   "Flower Girl": ["Friane Paula C. Mendoza"],
   "Ring Bearer": ["Finch Raven C. Suela"],
